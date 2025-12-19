@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library</title>
+    <link rel="stylesheet" href="{% static 'library/style.css' %}">
+</head>
+<body>
+
+<h1 class="title">Library Books</h1>
+
+<div class="book-container">
+    {% for book in books %}
+    <div class="book-card">
+
+        {% if book.image %}
+            <img src="{{ book.image.url }}" alt="{{ book.title }}">
+        {% endif %}
+
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.author }}</p>
+
+        {% if book.available %}
+            <a class="available-btn" href="{% url 'book_detail' book.id %}">
+                Available – Book Now
+            </a>
+        {% else %}
+            <span class="unavailable">Already Booked</span>
+        {% endif %}
+
+    </div>
+    {% empty %}
+        <p>No books available</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
